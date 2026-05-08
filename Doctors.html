@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors Page</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background-color:#f4f7fb;
+        }
+
+    
+        .header{
+            background-color:#2479ce;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        
+        .nav{
+            background-color:#0c4c8d;
+            text-align:center;
+            padding:10px;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .nav a:hover{
+            color:#1abc9c;
+        }
+
+    
+        .container{
+            width:90%;
+            margin:30px auto;
+        }
+
+
+        .search-box{
+            padding:10px;
+            width:250px;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        .btn{
+            padding:10px 15px;
+            background:#1abc9c;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+    
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th{
+            background:#2c3e50;
+            color:white;
+            padding:10px;
+        }
+
+        td{
+            text-align:center;
+            padding:10px;
+            border:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f1f1f1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+   <div class="header">
+        <h2>Doctors Management</h2>
+    </div>
+
+    
+    <div class="nav">
+        <a href="es.html">Home</a>
+        <a href="add patient.html">Patients</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="logi.html">Login</a>
+        <a href="logout.html">Logout</a>
+    </div> 
+
+    
+    <div class="container">
+
+        <h2>Doctors List</h2>
+
+    
+        <input type="text"
+               id="search"
+               class="search-box"
+               placeholder="Search doctor">
+
+        <button class="btn" onclick="searchDoctor()">
+            Search
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="doctorTable">
+
+                <tr>
+                    <td>1</td>
+                    <td>Dr John</td>
+                    <td>Cardiologist</td>
+                    <td><button onclick="viewDoctor('Dr John')">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Dr Mary</td>
+                    <td>sergeon</td>
+                    <td><button onclick="viewDoctor('Dr Mary')">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Dr kenza</td>
+                    <td>therapist</td>
+                    <td><button onclick="viewDoctor('Dr kenza')">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        function searchDoctor(){
+
+            let input =
+                document.getElementById("search").value.toLowerCase();
+
+            let table =
+                document.getElementById("doctorTable");
+
+            let rows =
+                table.getElementsByTagName("tr");
+
+            for(let i=0; i<rows.length; i++){
+
+                let name =
+                    rows[i].getElementsByTagName("td")[1];
+
+                if(name){
+
+                    let text =
+                        name.textContent.toLowerCase();
+
+                    if(text.includes(input)){
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            }
+
+        }
+
+        function viewDoctor(name){
+            alert("Viewing profile of " + name);
+        }
+
+    </script>
+
+</body>
+</html>

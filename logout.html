@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logging out...</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f7fb;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Logging out...</h2>
+        <p>Please wait</p>
+    </div>
+
+    <script>
+        localStorage.removeItem("loggedInUser");
+
+
+        setTimeout(function() {
+            window.location.href = "logi.html";
+        }, 2000);
+    </script>
+
+</body>
+</html>

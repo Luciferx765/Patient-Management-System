@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background-color:#f4f7fb;
+        }
+
+           .header {
+            background-color: #1f70cc;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav {
+            background-color: #2784e0;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav button{
+             background-color: #1abc9c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            color: #1abc9c;
+        }
+
+
+        .container{
+            width:400px;
+            margin:80px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        .input-box{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        .btn{
+            width:100%;
+            background-color:#1abc9c;
+            color:white;
+            padding:12px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background-color:#16a085;
+        }
+
+        .result{
+            margin-top:15px;
+            text-align:center;
+            color:#2c3e50;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+      <div class="header">
+        <h2>Appointments</h2>
+    </div>
+
+    
+    <div class="nav">
+        <a href="es.html">Home</a>
+        <a href="add patient.html">Patients</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="logi.html">Login</a>
+        <a href="logout.html">Logout</a>
+    </div> 
+
+    <div class="container">
+
+        <input type="text"
+               id="patient"
+               class="input-box"
+               placeholder="Patient">
+
+        <input type="text"
+               id="doctor"
+               class="input-box"
+               placeholder="Doctor">
+
+        <input type="date"
+               id="date"
+               class="input-box">
+
+        <input type="time"
+               id="time"
+               class="input-box">
+
+        <button class="btn" onclick="bookAppointment()">
+            Book Appointment
+        </button>
+
+        <div class="result" id="result"></div>
+
+    </div>
+
+    <script>
+
+        function bookAppointment(){
+
+            let patient =
+                document.getElementById("patient").value;
+
+            let doctor =
+                document.getElementById("doctor").value;
+
+            let date =
+                document.getElementById("date").value;
+
+            let time =
+                document.getElementById("time").value;
+
+            if(patient === "" || doctor === "" || date === "" || time === ""){
+
+                alert("Please fill all fields");
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    "Appointment booked for " + patient +
+                    " with Dr. " + doctor +
+                    " on " + date +
+                    " at " + time;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

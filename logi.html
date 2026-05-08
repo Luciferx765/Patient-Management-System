@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login Form</title>
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+               .header {
+            background-color: #1f70cc;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav {
+            background-color: #2784e0;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav button{
+             background-color: #1abc9c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            color: #1abc9c;
+        }
+
+
+        .login-container {
+            background-color: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            background-color: #1abc9c;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #16a085;
+        }
+
+        .text {
+            margin-top: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .text a {
+            color: #1abc9c;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+      
+
+    <div class="header">
+        <h2>Patient Management</h2>
+    
+    <div class="nav">
+        <a href="es.html">Home</a>
+        <a href="add patient.html">Patients</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="logi.html">Login</a>
+    </div>
+
+    <div class="login-container">
+        <h2>Patient Management System</h2>
+
+        <form action="add patient.html">
+
+            <input type="text"
+                   class="input-box"
+                   placeholder="Enter Username"
+                   required>
+
+            <input type="password"
+                   class="input-box"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text">
+            Forgot Password?
+            <a href="#">Click Here</a>
+        </div>
+    </div>
+
+
+    <script>
+
+        function loginUser(){
+
+            let username =
+            document.getElementById("username").value;
+
+            let password =
+            document.getElementById("password").value
+
+            if(username === "admin" && password === "1234"){
+                alert("Login Successfull");
+
+                window.location.href =
+                "add patient.html";
+            }
+            else{
+                alert("Invalid Username or Password")
+            }
+        }
+    </script>
+</body>
+</html>

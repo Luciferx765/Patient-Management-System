@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Patient</title>
+
+<style>
+body { font-family: Arial; background:#f4f7fb; }
+.header {
+            background-color: #bed3eb;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav {
+            background-color: #0d4d8d;
+            padding: 10px;
+            text-align: center;
+        }
+        .nav button{
+             background-color: #1abc9c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav a:hover {
+            color: #1abc9c;
+        }
+.container { width: 400px; margin: 50px auto; background:white; padding:20px; border-radius:8px; }
+input { width:100%; padding:10px; margin:10px 0; }
+button { padding:10px; background:#1abc9c; color:white; border:none; cursor:pointer; }
+</style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Patient Management</h2>
+    </div>
+
+    
+    <div class="nav">
+        <a href="es.html">Home</a>
+        <a href="add patient.html">Patients</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="logi.html">Login</a>
+    </div>
+
+<div class="container">
+    <h2>Add Patient</h2>
+
+    <form action="add patient.html">
+    <input type="text" id="name" placeholder="Patient Name">
+    <input type="number" id="age" placeholder="Age">
+    <input type="text" id="disease" placeholder="Disease">
+
+    <button type="button" onclick="addPatient()">Add Patient</button>
+    </form>
+</div>
+
+<script>
+function addPatient() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let disease = document.getElementById("disease").value;
+
+    if (!name || !age || !disease) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+    let newPatient = {
+        id: patients.length + 1,
+        name: name,
+        age: age, 
+        disease: disease
+    };
+
+    patients.push(newPatient);
+    localStorage.setItem("patients", JSON.stringify(patients));
+
+    alert("Patient added successfully!");
+
+    window.location.href = "add patient.html";
+
+}
+
+
+</script>
+
+</body>
+</html>
